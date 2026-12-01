@@ -19,7 +19,7 @@ const { values, positionals } = parseArgs({ allowPositionals: true, options: {
 } })
 if (values.version) { console.log(pkg.version); process.exit(0) }
 if (values.help || positionals.length !== 2 || positionals[0] !== 'server' || !['start', 'run', 'stop', 'restart', 'status'].includes(positionals[1])) {
-  console.log('courseware-web server <start|run|stop|restart|status> [--host 127.0.0.1] [--port 8817] [--backend http://127.0.0.1:8008] [--config path]\ncourseware-web --version')
+  console.log('courseware-web server <start|run|stop|restart|status> [--host 127.0.0.1] [--port 8817] [--backend http://127.0.0.1:18817] [--config path]\ncourseware-web --version')
   process.exit(values.help ? 0 : 1)
 }
 const configPath = resolve(values.config || process.env.CW_WEB_CONFIG_FILE || resolve(homedir(), '.farfarfun/courseware/frontend/config.json'))
@@ -60,7 +60,7 @@ async function stop() {
 function configuration() {
   mkdirSync(configDir, { recursive: true, mode: 0o700 })
   if (!existsSync(configPath)) {
-    writeFileSync(configPath, JSON.stringify({ host: '127.0.0.1', port: 8817, backend: 'http://127.0.0.1:8008' }, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    writeFileSync(configPath, JSON.stringify({ host: '127.0.0.1', port: 8817, backend: 'http://127.0.0.1:18817' }, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
   }
   const saved = JSON.parse(readFileSync(configPath, 'utf8'))
   const config = { host: values.host || saved.host, port: Number(values.port || saved.port), backend: values.backend || saved.backend }

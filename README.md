@@ -8,7 +8,7 @@ npm run dev
 npm run build
 ```
 
-本地入口为 `http://127.0.0.1:8814`，Vite 将 `/api/`、`/courses/` 和 `/health/` 代理到 `127.0.0.1:8008`。可用 `VITE_API_TARGET` 调整代理目标。安装包提供同源静态服务与代理，也可使用 Nginx，不把服务端会话 token 存入 localStorage。
+本地入口为 `http://127.0.0.1:8817`，Vite 将 `/api/`、`/courses/` 和 `/health/` 代理到 `127.0.0.1:18817`。可用 `VITE_API_TARGET` 调整代理目标。安装包提供同源静态服务与代理，也可使用 Nginx，不把服务端会话 token 存入 localStorage。
 
 课程名、封面、制作人、章节和统计来自 API。HTTP 类型来自 `courseware-api/openapi.json`，更新后执行 `npm run types`；不要手改 `src/api.generated.ts`。
 
@@ -30,12 +30,12 @@ npm run test:e2e
 
 ```bash
 npm install --global @farfarfun/courseware-web
-courseware-web server start --port 8817 --backend http://127.0.0.1:8008
+courseware-web server start --port 8817 --backend http://127.0.0.1:18817
 courseware-web server status
 courseware-web server stop
 courseware-web --version
 ```
 
-配置首次生成于 `~/.farfarfun/courseware/frontend/config.json`，`CW_WEB_CONFIG_FILE` 或 `--config` 可覆盖；`server run` 前台运行，`restart` 重启。默认端口 8817 避免与 fundeploy 中 funlesson 冲突；既有开发/frpc 环境仍可使用 `--port 8814`。`/version.json` 返回实际包版本；`/api`、`/courses`、`/health` 均代理至后端，保留 Origin、会话 Cookie、Range 与授权错误。
+配置首次生成于 `~/.farfarfun/courseware/frontend/config.json`，`CW_WEB_CONFIG_FILE` 或 `--config` 可覆盖；`server run` 前台运行，`restart` 重启。开发和安装包统一使用前端端口 8817。`/version.json` 返回实际包版本；`/api`、`/courses`、`/health` 均代理至后端，保留 Origin、会话 Cookie、Range 与授权错误。
 
 `npm run test:cli` 验证独立服务的启动、停止、静态路由和代理。
