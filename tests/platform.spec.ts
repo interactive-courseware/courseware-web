@@ -56,7 +56,9 @@ test('login, catalog, search, lesson interaction and protected downloads', async
   await expect(page).toHaveURL(/\/lessons\/lab\/experiment\/web\/index.html#\d+$/)
   await page.locator('#slope').fill('2')
   await page.locator('#intercept').fill('1')
-  await expect(page.locator('#equation')).toHaveText('y = 2x + 1')
+  const equation = page.locator('#equation .katex')
+  await expect(equation.locator('.katex-html')).toBeVisible()
+  await expect(equation.locator('annotation[encoding="application/x-tex"]')).toHaveText('y = 2x + 1')
   const pixels = await page.locator('#plot').evaluate((element: HTMLCanvasElement) => {
     const data = element.getContext('2d')!.getImageData(0, 0, element.width, element.height).data
     return data.some((value, index) => index % 4 === 3 && value > 0)
