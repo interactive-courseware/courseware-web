@@ -9,7 +9,10 @@ import NotFoundPage from './pages/NotFoundPage.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior(to, from, savedPosition) {
+    if (to.path === '/catalog' && (from.path === to.path || history.state?.catalogScroll)) return false
+    return savedPosition || { top: 0 }
+  },
   routes: [
     { path: '/', redirect: '/catalog' },
     { path: '/login', component: LoginPage, meta: { title: '登录' } },
