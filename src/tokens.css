@@ -1,9 +1,16 @@
 :root {
   color-scheme: light;
-  --paper: #f8f9f3;
-  --ink: #374b32;
-  --muted: #5d6c50;
-  --green: #365a3d;
-  --border: #e2e7d8;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --paper: #f8f9f5;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4ec;
+  --ink: #1f3328;
+  --ink-strong: #16261d;
+  --muted: #526155;
+  --green: #2c5440;
+  --green-hover: #1d3c2d;
+  --accent: #b7433f;
+  --accent-soft: #fbf0ef;
+  --border: #dde3d5;
+  --border-strong: #b8c5b1;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
